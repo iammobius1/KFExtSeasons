@@ -154,3 +154,8 @@ The build uses a disposable copy of the owned SDK and produces
 `build/mods/KFExtSeasons.zip`. The original game installation is not edited.
 The `.u` is platform-independent UnrealScript; the supplied helper invokes the
 Windows SDK compiler.
+
+## License
+
+This mod's original source code and documentation are licensed under
+**GPL-3.0-only**. See [LICENSE](LICENSE) for the full license text.
