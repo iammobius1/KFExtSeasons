@@ -1,0 +1,1 @@
+Mutator=(ClassName=KFExtSeasons.Seasons,GroupName=KFExtSeasons,IconMaterialName=MutatorArt.nosym,FriendlyName=KFExtSeasons.Seasons.FriendlyName,Description=KFExtSeasons.Seasons.Description,FallbackName="Seasonal zeds",FallbackDesc="Stock seasonal appearances with fixed, random, mixed, calendar and map selection. Server-only; standard PlayInfo settings.")

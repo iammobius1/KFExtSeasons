@@ -1,0 +1,17 @@
+[KFExtSeasons.Seasons]
+Mode=Server
+FixedSkin=Normal
+bNormal=True
+bSummer=True
+bHalloween=True
+bChristmas=True
+bAvoidRepeat=True
+NormalWeight=1
+SummerWeight=1
+HalloweenWeight=1
+ChristmasWeight=1
+SummerDates=0601-0831
+HalloweenDates=1001-1031
+ChristmasDates=1201-1231
+MapRules=KF-EvilSantasLair=Christmas;KF-Icebreaker=Christmas;KF-IceCave=Christmas;KF-AbusementPark=Summer;KF-Steamland=Summer;KF-HillbillyHorror=Halloween;KF-FrightYard=Halloween
+MapFallback=Fixed
