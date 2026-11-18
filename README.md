@@ -1,49 +1,24 @@
-# Seasonal zeds
+# Seasonal Zeds
 
-Choose fixed, random, mixed, calendar-based or map-specific zed appearances.
-Uses stock KF1 seasonal classes and assets; clients need no download.
-
-## Install
-
-1. [Compile the package](DEVELOPMENT.md), then stop the server and copy
-   `KFExtSeasons.u` and `KFExtSeasons.ucl` to its `System/` directory.
-2. Optionally copy `KFExtSeasons.ini.example` to `System/KFExtSeasons.ini`.
-   Preserve your existing INI when upgrading.
-3. Add `KFExtSeasons.Seasons` to the startup URL's comma-separated `Mutator`
-   list, then start the server.
-
-```text
-KF-WestLondon?game=KFMod.KFGameType?Mutator=KFExtSeasons.Seasons
-```
-
-Do not add it to `ServerPackages` or run it alongside the native
-`seasonal-zeds.so` addon. No native extension is required; stock progression
-restrictions still apply on stock servers.
+Choose which stock zed skins appear in KF1 survival games. A wave can share one season or mix Normal, Summer, Halloween and Christmas zeds. Stock clients already have the artwork.
 
 ## Choose a mode
 
-Open **Configuration & maps → Seasonal zeds** in stock WebAdmin or ModernAdmin.
+Open **Seasonal zeds** in stock WebAdmin or ModernAdmin. The default, **Use server setting**, follows the game's event selection.
 
-| Mode | Selection |
+| Want | Choose |
 | --- | --- |
-| Use server setting *(default)* | Leave the stock seasonal configuration in control. |
-| Fixed season | Normal, Summer, Halloween or Christmas. |
-| Random season each wave | One enabled season for the whole wave; optional repeat avoidance. |
-| Mixed skins | Weighted mix of seasons within each wave. |
-| System date | Editable date ranges using the server's local calendar. |
-| Map assignment | First matching map rule, with a selectable fallback mode. |
+| One look for the map | **Fixed season** |
+| A different look each wave | **Random season each wave**. Pick the eligible seasons and whether to avoid repeats. |
+| Several looks in one wave | **Mixed skins**. Weights of 1 Normal, 1 Summer, 2 Halloween and 0 Christmas give each slot a 50% chance of Halloween. |
+| Event dates or themed maps | **System date** uses the server's calendar. **Map assignment** uses the first matching rule and a fallback for other maps. |
 
-**Saved changes apply at the next lobby/trader boundary.** Changes made during
-trading apply there; existing enemies keep their appearances. Manual INI edits
-require a restart.
+Save during trading to apply the selection there. During combat it waits for the next lobby or trader interval. Existing zeds keep their skins. [Map patterns, dates and mix examples](docs/CONFIGURATION.md)
 
-Supports standard short, medium and long survival games. Objective mode, custom
-game length and explicit special-squad lists are left unchanged. Other mods that
-rewrite the same spawn tables can conflict.
+## Install
 
-See [configuration and examples](docs/CONFIGURATION.md) for ratios, calendar
-syntax, map rules and timing. Remove the startup mutator entry and restart to
-uninstall; the original stock season setting is preserved.
+1. [Build with the KF1 SDK](DEVELOPMENT.md). Stop the server and copy `KFExtSeasons.u` and `KFExtSeasons.ucl` into `System/`.
+2. Add `KFExtSeasons.Seasons` to the startup URL's `?Mutator=` list and any map-vote profiles that should run it. Leave it out of `ServerPackages`.
+3. Start the server. If using the native `seasonal-zeds.so` addon, disable that addon before loading this mutator so only one component controls the season.
 
-[Build instructions](DEVELOPMENT.md) ·
-[GPL-3.0-only](LICENSE)
+[Example INI](KFExtSeasons.ini.example) · [GPL-3.0-only](LICENSE)
