@@ -6,6 +6,7 @@ bSummer=True
 bHalloween=True
 bChristmas=True
 bAvoidRepeat=True
+WaveAnnouncement=Off
 NormalWeight=1
 SummerWeight=1
 HalloweenWeight=1

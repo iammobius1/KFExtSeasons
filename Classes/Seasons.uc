@@ -1,7 +1,7 @@
 // Stock-client seasonal collections, independent of the native seasonal plugin.
 class Seasons extends Mutator config(KFExtSeasons);
 
-var config string Mode, FixedSkin;
+var config string Mode, FixedSkin, WaveAnnouncement;
 var config bool bNormal, bSummer, bHalloween, bChristmas, bAvoidRepeat;
 var config int NormalWeight, SummerWeight, HalloweenWeight, ChristmasWeight;
 var config string SummerDates, HalloweenDates, ChristmasDates, MapRules, MapFallback;
@@ -15,6 +15,7 @@ var KFGameType Game;
 var int AppliedWave, ActiveSeason, ApplyCount;
 var string AppliedConfig;
 var bool Managed, WarnedUnsupported;
+var bool bWaveAnnouncementPending;
 
 static function FillPlayInfo(PlayInfo PI)
 {
@@ -26,6 +27,7 @@ static function FillPlayInfo(PlayInfo PI)
     PI.AddSetting("Seasonal zeds","bHalloween","Include Halloween",0,4,"Check");
     PI.AddSetting("Seasonal zeds","bChristmas","Include Christmas",0,5,"Check");
     PI.AddSetting("Seasonal zeds","bAvoidRepeat","Avoid consecutive repeats",0,6,"Check");
+    PI.AddSetting("Seasonal zeds","WaveAnnouncement","Wave skin announcement",0,16,"Select","Off;Off;Chat;Chat;HUD;HUD notice");
     PI.AddSetting("Seasonal zeds","NormalWeight","Mixed: normal weight",0,7,"Text","6;0:10000");
     PI.AddSetting("Seasonal zeds","SummerWeight","Mixed: Summer weight",0,8,"Text","6;0:10000");
     PI.AddSetting("Seasonal zeds","HalloweenWeight","Mixed: Halloween weight",0,9,"Text","6;0:10000");
@@ -48,6 +50,7 @@ static event string GetDescriptionText(string PropName)
         case "bHalloween":
         case "bChristmas": return "Include this stock appearance in the random-per-wave pool. Choices have equal probability. Pool changes apply at the next safe lobby/trader boundary after saving. An empty pool uses the fixed/fallback season.";
         case "bAvoidRepeat": return "Exclude the current season from the next random choice when another allowed season exists. A one-season pool necessarily repeats. Applies at the next safe lobby/trader boundary after saving.";
+        case "WaveAnnouncement": return "After saving, the next random-season wave announces its skin when combat starts. Chat uses the text feed. HUD notice uses a fading gameplay message. Includes map rules that choose a random season. Off by default.";
         case "NormalWeight":
         case "SummerWeight":
         case "HalloweenWeight":
@@ -306,6 +309,40 @@ function bool ApplyMixed()
     return true;
 }
 
+function AnnounceWaveSkin()
+{
+    local name MessageType;
+    local string Skin, Message;
+    local Controller C;
+    local PlayerController Recipient;
+
+    if(default.WaveAnnouncement~="Chat") MessageType='Event';
+    else if(default.WaveAnnouncement~="HUD") MessageType='CriticalEvent';
+    else return;
+
+    switch(ActiveSeason)
+    {
+        case 0: Skin="Normal"; break;
+        case 1: Skin="Summer"; break;
+        case 2: Skin="Halloween"; break;
+        case 3: Skin="Christmas"; break;
+        default: return;
+    }
+    if(Game.bWaveBossInProgress)
+        Message="Boss wave - " $ Skin $ " Patriarch";
+    else
+        Message="Wave " $ (Game.WaveNum+1) $ " - " $ Skin $ " zeds";
+
+    // A server event has no speaking player. Include spectators and let each
+    // recipient's normal broadcast filters and stock HUD handle the message.
+    for(C=Level.ControllerList; C!=None; C=C.NextController)
+    {
+        Recipient=PlayerController(C);
+        if(Recipient!=None)
+            Game.BroadcastHandler.BroadcastText(None,Recipient,Message,MessageType);
+    }
+}
+
 event Timer()
 {
     local string Key,Selection,MapName,Unused;
@@ -318,9 +355,19 @@ event Timer()
         return;
     }
     // Never change the spawn tables mid-wave, including a boss fight.
-    if(Game.bWaveInProgress || Game.bWaveBossInProgress || Game.NumMonsters>0) return;
+    if(Game.bWaveInProgress || Game.bWaveBossInProgress)
+    {
+        if(bWaveAnnouncementPending)
+        {
+            bWaveAnnouncementPending=false;
+            if(AppliedWave==Game.WaveNum) AnnounceWaveSkin();
+        }
+        return;
+    }
+    if(Game.NumMonsters>0) return;
     Key=ConfigKey();
     if(AppliedWave==Game.WaveNum && AppliedConfig==Key) return;
+    bWaveAnnouncementPending=false;
     if(ActiveSeason<0)
         for(I=0;I<Game.SpecialEventMonsterCollections.Length;I++)
             if(Game.MonsterCollection==Game.SpecialEventMonsterCollections[I]) ActiveSeason=I;
@@ -354,6 +401,7 @@ event Timer()
         AppliedWave=Game.WaveNum; AppliedConfig=Key;
         Mixing=false; HavePack=false;
         Managed=ValidChoice(Selection) && !(Selection~="Server");
+        bWaveAnnouncementPending=(Selection~="RandomWave");
     }
 }
 
@@ -370,6 +418,7 @@ defaultproperties
     bHalloween=True
     bChristmas=True
     bAvoidRepeat=True
+    WaveAnnouncement="Off"
     NormalWeight=1
     SummerWeight=1
     HalloweenWeight=1

@@ -14,6 +14,7 @@ section `[KFExtSeasons.Seasons]`.
 | Fixed / fallback season | Normal | Fixed mode and empty-pool fallback |
 | Include Normal / Summer / Halloween / Christmas | All on | Random season each wave |
 | Avoid consecutive repeats | On | Random season each wave |
+| Wave skin announcement | Off | Random season each wave, including map rules or fallback that select it |
 | Normal / Summer / Halloween / Christmas weight | 1 each | Mixed skins |
 | Summer dates | `0601-0831` | System date |
 | Halloween dates | `1001-1031` | System date |
@@ -27,6 +28,16 @@ Fixed uses the selected season for every wave. Random chooses one season for
 the entire next wave, including the boss wave, uniformly among the enabled
 choices. Repeat avoidance excludes the previous season when another is available.
 One enabled season repeats; an empty pool uses the fixed/fallback season.
+
+**Wave skin announcement** controls what connected players and spectators see when combat starts.
+
+| INI value | In game |
+| --- | --- |
+| `Off` | Silent (fresh-install default). |
+| `Chat` | A line in the text feed and console, e.g. `Wave 4 - Halloween zeds`. |
+| `HUD` | A fading notice in the stock gameplay message slot, e.g. `Boss wave - Christmas Patriarch`. Another gameplay notice can replace it. |
+
+Each random-season wave announces once, even when the same skin rolls twice. The message uses the final selection made during trading, including the fixed skin if the random pool is empty. Changing the announcement setting alone preserves the roll. Saving during combat affects the next random-season wave. Players who join during combat see their first announcement when the next eligible wave starts.
 
 ## Mixed skins
 

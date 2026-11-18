@@ -13,6 +13,8 @@ Open **Seasonal zeds** in stock WebAdmin or ModernAdmin. The default, **Use serv
 | Several looks in one wave | **Mixed skins**. Weights of 1 Normal, 1 Summer, 2 Halloween and 0 Christmas give each slot a 50% chance of Halloween. |
 | Event dates or themed maps | **System date** uses the server's calendar. **Map assignment** uses the first matching rule and a fallback for other maps. |
 
+To tell players which skin rolled, set **Wave skin announcement** to **Chat** or **HUD notice**. Players and spectators see the result at the start of each random-season wave, including the Patriarch fight. The fresh-install default is **Off**.
+
 ### Christmas maps, calendar everywhere else
 
 Choose **Map assignment**, enter the following rules, and set **Unmatched map** to **System date**. The first rule matches one map. The second also covers custom maps whose names start with `KF-Ice`.
