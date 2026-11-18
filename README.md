@@ -13,7 +13,15 @@ Open **Seasonal zeds** in stock WebAdmin or ModernAdmin. The default, **Use serv
 | Several looks in one wave | **Mixed skins**. Weights of 1 Normal, 1 Summer, 2 Halloween and 0 Christmas give each slot a 50% chance of Halloween. |
 | Event dates or themed maps | **System date** uses the server's calendar. **Map assignment** uses the first matching rule and a fallback for other maps. |
 
-Save during trading to apply the selection there. During combat it waits for the next lobby or trader interval. Existing zeds keep their skins. [Map patterns, dates and mix examples](docs/CONFIGURATION.md)
+### Christmas maps, calendar everywhere else
+
+Choose **Map assignment**, enter the following rules, and set **Unmatched map** to **System date**. The first rule matches one map. The second also covers custom maps whose names start with `KF-Ice`.
+
+```text
+KF-EvilSantasLair=Christmas;KF-Ice*=Christmas
+```
+
+Other maps use the server's local date. A Christmas range of `1201-0106` runs from December 1 through January 6. Save during trading to apply the selection there. During combat it waits for the next lobby or trader interval. Existing zeds keep their skins. [Map patterns, date ranges and mix examples](docs/CONFIGURATION.md)
 
 ## Install
 
