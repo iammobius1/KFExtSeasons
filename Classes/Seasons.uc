@@ -1,4 +1,4 @@
-// Stock-client seasonal collections, independent of the native seasonal plugin.
+// Uses seasonal monster classes included with stock clients.
 class Seasons extends Mutator config(KFExtSeasons);
 
 var config string Mode, FixedSkin, WaveAnnouncement;
