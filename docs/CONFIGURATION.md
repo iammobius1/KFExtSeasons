@@ -2,7 +2,7 @@
 
 [Install](../README.md)
 
-Use **Configuration & maps → Seasonal zeds** in WebAdmin or ModernAdmin.
+Use **Configuration & maps → Seasonal zeds** in WebAdmin.
 Settings use standard PlayInfo and persist in `System/KFExtSeasons.ini`,
 section `[KFExtSeasons.Seasons]`.
 
@@ -114,8 +114,3 @@ Unknown/custom monster classes remain intact. Enemies directly spawned by anothe
 mod keep the classes that mod selects. Mods rewriting the same spawn tables may
 conflict. Mixing existing stock seasonal classes needs no client mod; adding new
 models or textures would require client content.
-
-This mutator has no native-extension dependency. If using that extension, leave
-`seasonal-zeds.so` unselected so both components do not control the same state.
-The mutator itself does not change stock progression restrictions, authentication
-or Steam behavior.

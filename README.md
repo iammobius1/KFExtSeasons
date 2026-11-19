@@ -4,7 +4,7 @@ Choose which stock zed skins appear in KF1 survival games. A wave can share one 
 
 ## Choose a mode
 
-Open **Seasonal zeds** in stock WebAdmin or ModernAdmin. The default, **Use server setting**, follows the game's event selection.
+Open **Seasonal zeds** in WebAdmin. The default, **Use server setting**, follows the game's event selection.
 
 | Want | Choose |
 | --- | --- |
@@ -29,6 +29,6 @@ Other maps use the server's local date. A Christmas range of `1201-0106` runs fr
 
 1. [Build with the KF1 SDK](DEVELOPMENT.md). Stop the server and copy `KFExtSeasons.u` and `KFExtSeasons.ucl` into `System/`.
 2. Add `KFExtSeasons.Seasons` to the startup URL's `?Mutator=` list and any map-vote profiles that should run it. Leave it out of `ServerPackages`.
-3. Start the server. If using the native `seasonal-zeds.so` addon, disable that addon before loading this mutator so only one component controls the season.
+3. Start the server.
 
 [Example INI](KFExtSeasons.ini.example) · [GPL-3.0-only](LICENSE)
